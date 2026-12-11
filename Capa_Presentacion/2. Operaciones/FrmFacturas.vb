@@ -893,7 +893,8 @@ Public Class FrmFacturas
             If ValidarEnvio(CboSerie.Text, TxtFactura.Text, "01", 0) = True Then
                 '   Call Abrir_Pdf("6-" & FrmMenu.TxtRuc.Text &
                 '            "\" & "01-" & CboSerie.Text & "-0" & TxtFactura.Text & "\PDFLOCAL-" & FrmMenu.TxtRuc.Text & "-01-" & CboSerie.Text & "-0" & TxtFactura.Text & ".pdf")
-                Abrir_PDf_2(CboSerie.Text & "-0" & TxtFactura.Text, "01", DtpFec_Emi.Text)
+                ' Abrir_PDf_2(CboSerie.Text & "-0" & TxtFactura.Text, "01", DtpFec_Emi.Text)
+                Abrir_Pdf_v3(CboSerie.Text, "0" & TxtFactura.Text, "01", "PDF")
             End If
         End If
     End Sub

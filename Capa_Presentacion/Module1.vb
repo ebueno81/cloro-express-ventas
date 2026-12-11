@@ -485,6 +485,30 @@ Module Module1
             MessageBox.Show(Exp.Message, "Archivo no puede ser abierto...", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End Try
     End Sub
+
+    ' Metodo para abrir pdf
+    Public Sub Abrir_Pdf_v3(ByVal c_nro_serie As String, c_nro_factura As String, c_codi_doc As String, vOpt As String)
+        Dim dt As DataTable = c_Neg_FactElectCab.get_FactElectronico_Datos(c_nro_serie, c_nro_factura, c_codi_doc, vOpt)
+        With dt
+            If .Rows.Count > 0 Then
+                If Len(.Rows(0)("bl_url_pdf").ToString) > 0 Then
+                    Dim loPSI As New ProcessStartInfo
+                    Dim loProceso As New Process
+                    loPSI.FileName = .Rows(0)("bl_url_pdf").ToString
+                    Try
+                        loProceso = Process.Start(loPSI)
+                    Catch Exp As Exception
+                        MessageBox.Show(Exp.Message, "Archivo no puede ser abierto...", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    End Try
+                Else
+                    MsgBox("1.1 Documento existe pero aun no genera el pdf, Status: " & .Rows(0)("bl_estadoRegistro"), vbCritical, Compañia)
+                End If
+            Else
+                MsgBox("1.2 No existe el registro para poder imprimir el documento", vbCritical, Compañia)
+            End If
+        End With
+    End Sub
+
     Public Function Abrir_PDf_2(ByVal serieDocumento As String, ByVal c_codi_doc_sunat As String, ByVal FechaEmi As Date) As Boolean
         Dim nomFile As String = "" : Dim nomFileLocal As String = ""
         Dim FechaDoc As String = Year(FechaEmi) & Strings.Right(Month(FechaEmi) + 100, 2) & Strings.Right(Strings.Left(FechaEmi, 2) + 100, 2)
@@ -546,7 +570,8 @@ Module Module1
     End Function
     ' Validar Envio de Facturas '
     Public Function ValidarEnvio(ByVal c_nro_serie As String, ByVal c_nro_factura As String, ByVal c_codi_doc As String, ByVal Reenvio As Integer) As Boolean
-        With c_Neg_FactElectCab.get_FactElectronico_Datos(c_nro_serie, c_nro_factura, c_codi_doc, "CAB")
+        Dim dt As DataTable = c_Neg_FactElectCab.get_FactElectronico_Datos(c_nro_serie, c_nro_factura, c_codi_doc, "CAB")
+        With dt
             If .Rows.Count > 0 Then
                 If .Rows(0)("bl_estadoRegistro").ToString = "E" Then
                     If Reenvio = 0 Then
